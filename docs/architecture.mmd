@@ -1,0 +1,11 @@
+flowchart LR
+    Browser[Browser / UI] -->|Submit query| Flask[Flask App (`app.py`)]
+    Flask -->|Calls agent| Agent[LangGraph Agent (`agents/graph.py`)]
+    Agent --> Intent[Intent Analyzer (`agents/nodes/intent_analyzer.py`)]
+    Agent --> Schema[Schema Provider (`agents/nodes/schema_provider.py`)]
+    Agent --> SQLGen[SQL Generator (`agents/nodes/sql_generator.py`)]
+    Agent --> SQLVal[SQL Validator (`agents/nodes/sql_validator.py`)]
+    Agent --> SQLExec[SQL Executor (`agents/nodes/sql_executor.py`)]
+    Agent --> ResponseFmt[Response Formatter (`agents/nodes/response_formatter.py`)]
+    SQLGen -->|Uses OpenAI| OpenAI[OpenAI GPT API]
+    SQLExec -->|Reads/Writes| DB[SQLite Database (`database.db`)]

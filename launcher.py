@@ -1,4 +1,3 @@
-# This is auto generated code for launching the Flask app. It ensures the database is set up and the OpenAI API key is configured before starting the server.
 import os
 import subprocess
 import sys
@@ -18,9 +17,9 @@ def ensure_database():
     if not DB_FILE.exists():
         print('database.db not found. Creating sample SQLite database...')
         subprocess.run([sys.executable, str(BASE_DIR / 'create_db.py')], check=True)
-        print('Sample database created...')
+        print('Sample database created.')
     else:
-        print('database.db already exists...')
+        print('database.db already exists.')
 
 
 def validate_openai_key():

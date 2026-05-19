@@ -1,0 +1,10 @@
+flowchart LR
+    NL[User submits natural language query] --> Intent[Intent analysis]
+    Intent --> Schema[Schema provider]
+    Schema --> Generate[SQL generation]
+    Generate --> Validate[SQL validation]
+    Validate --> Execute[SQL execution]
+    Execute --> Format[Response formatting]
+    Format --> Results[Render results in browser]
+
+    SQLQuery[Direct SQL query] --> Validate
